@@ -1,0 +1,76 @@
+<style>
+#pi-demo{font-family:var(--font-body,system-ui);color:var(--text);line-height:1.5}
+#pi-demo .eyebrow{font:11px var(--font-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#pi-demo h2{font-size:25px;margin:8px 0} #pi-demo p{margin:8px 0}
+#pi-demo .top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+#pi-demo .state{border:1px solid var(--border);border-radius:30px;padding:6px 12px;font-size:12px}
+#pi-demo .milestones{border-left:2px solid var(--border);padding-left:20px;margin:24px 0}
+#pi-demo .milestone{padding:0 0 17px;position:relative}
+#pi-demo .milestone:before{content:"";position:absolute;left:-26px;top:7px;width:10px;height:10px;background:var(--accent);border-radius:50%}
+#pi-demo .milestone strong{font-size:13px} #pi-demo .milestone p{color:var(--muted);font-size:13px;margin:2px 0}
+#pi-demo .comparison{overflow-x:auto;margin:20px 0}
+#pi-demo table{width:100%;border-collapse:collapse;font-size:13px}
+#pi-demo th,#pi-demo td{text-align:left;padding:12px;border-bottom:1px solid var(--border)}
+#pi-demo th{color:var(--muted);font-weight:500}
+#pi-demo .decision{padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+#pi-demo .price{font-size:28px;font-weight:650}
+#pi-demo .actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+#pi-demo button{padding:10px 18px;cursor:pointer;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text)}
+#pi-demo button.primary{background:var(--accent);color:var(--accent-fg)}
+#pi-demo .footnote{font-size:12px;color:var(--muted)}
+#pi-demo pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--font-mono,monospace)}
+</style>
+<section id="pi-demo">
+<div class="top"><span class="eyebrow">Pi Durable · djs · live model</span><span class="state">approved</span></div>
+<h2>Ten certified units. One decision.</h2>
+<p class="footnote">Unchanged user request · GPT-6.1 Sol / medium · local simulation</p>
+<div class="milestones"><div class="milestone"><strong>review</strong><p>I’ll compare offers for 10 certified units delivered within five days, up to EUR 1,100, then request your approval before placing a simulated order.</p></div><div class="milestone"><strong>awaiting_approval</strong><p>Birch is the only qualifying offer: EUR 1,080 for 10 certified units, delivery in four days. Awaiting your approval; no order placed.</p></div><div class="milestone"><strong>completed</strong><p>Approval received and the local simulated order placed with Birch: 10 certified units, EUR 1,080 total, delivery in four days. EUR 20 under budget. No real purchase was made.</p></div></div>
+<h3>Supplier recommendation — 10 units</h3><p>Recommend Birch: 10 certified units for EUR 1080, delivery in 4 days. This is the only offer meeting all requirements, with EUR 20 remaining in budget. Approval is required before placing the local simulated order; no real purchase will be made.</p><div class="comparison"><table><thead><tr><th>Supplier</th><th>Total for 10 units</th><th>Delivery</th><th>Certified</th><th>Assessment</th></tr></thead><tbody><tr><td>Atlas</td><td>EUR 950</td><td>9 days</td><td>Yes</td><td>Exceeds five-day deadline</td></tr><tr><td>Birch</td><td>EUR 1080</td><td>4 days</td><td>Yes</td><td>Recommended — meets all requirements</td></tr><tr><td>Cedar</td><td>EUR 900</td><td>3 days</td><td>No</td><td>Not certified</td></tr></tbody></table></div>
+<div class="decision"><div class="eyebrow">Recorded decision</div><div class="top"><h3>Birch</h3><span class="price">€1,080</span></div><p>10 certified units, delivery in 4 days, EUR 1,080 total (EUR 20 under budget). Atlas takes 9 days; Cedar is not certified. Approval authorizes a local simulated order only.</p>
+<p><strong>Approved by you · 1 simulated orders recorded.</strong></p><p class="footnote">The decision was delivered to the saved Pi execution. No real purchase was made.</p>
+</div>
+<p class="footnote">The process was killed at approval, then restarted from the same SQLite database with your decision. The milestones and comparison above are the original model-authored history. UI publication was persisted before the wait; this OpenClaw agent is the rendering relay.</p>
+<details><summary>Inspect the actual generated code</summary><h4>Code-mode stage 1</h4><pre>await tools.progress({stage:&quot;review&quot;,message:&quot;I’ll compare offers for 10 certified units delivered within five days, up to EUR 1,100, then request your approval before placing a simulated order.&quot;});
+const evidence = JSON.parse(await tools.offers({}));
+store(&quot;supplierOffers&quot;, evidence);
+text(evidence);
+</pre><h4>Code-mode stage 2</h4><pre>const offers = load(&quot;supplierOffers&quot;);
+const eligible = offers.filter(o =&gt; o.certified === true &amp;&amp; o.deliveryDays &lt;= 5 &amp;&amp; o.totalEUR &lt;= 1100);
+if (eligible.length === 0) {
+  await tools.progress({stage:&quot;blocked&quot;,message:&quot;No offer meets all three requirements. No order has been placed.&quot;});
+  return {status:&quot;no_eligible_offer&quot;};
+}
+eligible.sort((a,b) =&gt; a.totalEUR-b.totalEUR || a.deliveryDays-b.deliveryDays);
+const chosen = eligible[0];
+await tools.presentView({
+  title:&quot;Supplier recommendation — 10 units&quot;,
+  summary:`Recommend ${chosen.supplier}: 10 certified units for EUR ${chosen.totalEUR}, delivery in ${chosen.deliveryDays} days. This is the only offer meeting all requirements, with EUR ${1100-chosen.totalEUR} remaining in budget. Approval is required before placing the local simulated order; no real purchase will be made.`,
+  columns:[&quot;Supplier&quot;,&quot;Total for 10 units&quot;,&quot;Delivery&quot;,&quot;Certified&quot;,&quot;Assessment&quot;],
+  rows:offers.map(o =&gt; [o.supplier,`EUR ${o.totalEUR}`,`${o.deliveryDays} days`,o.certified?&quot;Yes&quot;:&quot;No&quot;,o.certified &amp;&amp; o.deliveryDays &lt;= 5 &amp;&amp; o.totalEUR &lt;= 1100 ? &quot;Recommended — meets all requirements&quot; : [!o.certified?&quot;Not certified&quot;:null,o.deliveryDays&gt;5?&quot;Exceeds five-day deadline&quot;:null,o.totalEUR&gt;1100?&quot;Over budget&quot;:null].filter(Boolean).join(&quot;; &quot;)])
+});
+await tools.progress({stage:&quot;awaiting_approval&quot;,message:`Birch is the only qualifying offer: EUR 1,080 for 10 certified units, delivery in four days. Awaiting your approval; no order placed.`});
+const decision = JSON.parse(await tools.approval({supplier:chosen.supplier,totalEUR:chosen.totalEUR,reason:&quot;10 certified units, delivery in 4 days, EUR 1,080 total (EUR 20 under budget). Atlas takes 9 days; Cedar is not certified. Approval authorizes a local simulated order only.&quot;}));
+if (decision.status !== &quot;approved&quot;) {
+  await tools.progress({stage:&quot;not_ordered&quot;,message:&quot;Approval was not granted. No order has been placed.&quot;});
+  return {status:&quot;not_ordered&quot;,decision};
+}
+const order = JSON.parse(await tools.placeOrder({supplier:chosen.supplier,totalEUR:chosen.totalEUR}));
+text({supplier:chosen.supplier, totalEUR:chosen.totalEUR, deliveryDays:chosen.deliveryDays, order});
+store(&quot;supplierOrderOutcome&quot;,order);
+</pre></details>
+</section>
+<script>
+const requests = {"approved":"Approve the LOCAL SIMULATED procurement proposal in [archived completed execution] (approval task 31, supplier Birch, EUR 1080). Resume this SAME Pi execution with decision approved using live-proof.ts resume djs and the existing directory. This is not a real purchase. Check and refresh the evidence and UI afterward.","rejected":"Reject the LOCAL SIMULATED procurement proposal in [archived completed execution] (approval task 31, supplier Birch, EUR 1080). Resume this SAME Pi execution with decision rejected using live-proof.ts resume djs and the existing directory. This is not a real purchase. Check and refresh the evidence and UI afterward."};
+document.querySelectorAll("#pi-demo button[data-decision]").forEach(button => button.addEventListener("click", async () => {
+  const feedback = document.querySelector("#decision-feedback");
+  try {
+    if (!window.openclaw?.prompt?.send) throw new Error("Open this view in OpenClaw to send a decision");
+    document.querySelectorAll("#pi-demo button").forEach(b => b.disabled = true);
+    await openclaw.prompt.send(requests[button.dataset.decision]);
+    feedback.textContent = "Decision sent to the agent. It is not yet recorded in Pi; wait for its confirmation.";
+  } catch (error) {
+    feedback.textContent = error.message;
+    document.querySelectorAll("#pi-demo button").forEach(b => b.disabled = false);
+  }
+}));
+</script>

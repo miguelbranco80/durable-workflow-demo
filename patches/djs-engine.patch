@@ -1,0 +1,21 @@
+diff --git a/js/pi/engine.ts b/js/pi/engine.ts
+index 6797191..7dfef47 100644
+--- a/js/pi/engine.ts
++++ b/js/pi/engine.ts
+@@ -4,11 +4,11 @@
+ // heap handles directly. Handles are GC roots and survive collections and images; raw
+ // values do not (docs/host.md "The ABI").
+ 
+-import { IN_PLACE_MIN, encode, stringInPlace } from "../src/wire.ts";
+-import { readValue } from "../src/reader.ts";
+-import { trapText } from "../src/trap.ts";
+-import { provideBase, rememberBase } from "../src/base.ts";
+-import { script as dumpRuntimeScript, scriptFor as dumpRuntimeFor } from "../src/dump-runtime.js";
++import { IN_PLACE_MIN, encode, stringInPlace } from "../../../node_modules/@earendil-works/djs/dist/wire.js";
++import { readValue } from "../../../node_modules/@earendil-works/djs/dist/reader.js";
++import { trapText } from "../../../node_modules/@earendil-works/djs/dist/trap.js";
++import { provideBase, rememberBase } from "../../../node_modules/@earendil-works/djs/dist/base.js";
++import { script as dumpRuntimeScript, scriptFor as dumpRuntimeFor } from "../../../node_modules/@earendil-works/djs/dist/dump-runtime.js";
+ 
+ export const STATUS_DONE = 0;
+ export const STATUS_THREW = 1;

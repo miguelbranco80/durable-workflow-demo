@@ -1,0 +1,17 @@
+name: Recovery smoke tests
+on:
+  push:
+  pull_request:
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+          cache: npm
+      - run: npm ci
+      - run: npm run setup
+      - run: npm test

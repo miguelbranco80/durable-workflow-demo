@@ -1,0 +1,2 @@
+{"type":"decision","taskId":31,"status":"approved","supplier":"Birch","totalEUR":1080,"reason":"10 certified units, delivery in 4 days, EUR 1,080 total (EUR 20 under budget). Atlas takes 9 days; Cedar is not certified. Approval authorizes a local simulated order only."}
+{"type":"order","taskId":33,"simulated":true,"supplier":"Birch","totalEUR":1080,"headroomEUR":20}

@@ -1,0 +1,69 @@
+[
+  {
+    "taskId": 17,
+    "at": "2026-11-12T19:55:14.956Z",
+    "type": "progress",
+    "stage": "review",
+    "message": "I’ll compare offers for 10 certified units delivered within five days, up to EUR 1,100, then request your approval before placing a simulated order."
+  },
+  {
+    "taskId": 27,
+    "at": "2026-11-12T19:55:21.720Z",
+    "type": "comparison",
+    "title": "Supplier recommendation — 10 units",
+    "summary": "Recommend Birch: 10 certified units for EUR 1080, delivery in 4 days. This is the only offer meeting all requirements, with EUR 20 remaining in budget. Approval is required before placing the local simulated order; no real purchase will be made.",
+    "columns": [
+      "Supplier",
+      "Total for 10 units",
+      "Delivery",
+      "Certified",
+      "Assessment"
+    ],
+    "rows": [
+      [
+        "Atlas",
+        "EUR 950",
+        "9 days",
+        "Yes",
+        "Exceeds five-day deadline"
+      ],
+      [
+        "Birch",
+        "EUR 1080",
+        "4 days",
+        "Yes",
+        "Recommended — meets all requirements"
+      ],
+      [
+        "Cedar",
+        "EUR 900",
+        "3 days",
+        "No",
+        "Not certified"
+      ]
+    ]
+  },
+  {
+    "taskId": 29,
+    "at": "2026-11-12T19:55:21.730Z",
+    "type": "progress",
+    "stage": "awaiting_approval",
+    "message": "Birch is the only qualifying offer: EUR 1,080 for 10 certified units, delivery in four days. Awaiting your approval; no order placed."
+  },
+  {
+    "taskId": 31,
+    "at": "2026-11-12T19:55:21.736Z",
+    "type": "approval",
+    "supplier": "Birch",
+    "totalEUR": 1080,
+    "reason": "10 certified units, delivery in 4 days, EUR 1,080 total (EUR 20 under budget). Atlas takes 9 days; Cedar is not certified. Approval authorizes a local simulated order only.",
+    "status": "waiting"
+  },
+  {
+    "taskId": 37,
+    "at": "2026-11-12T20:07:18.563Z",
+    "type": "progress",
+    "stage": "completed",
+    "message": "Approval received and the local simulated order placed with Birch: 10 certified units, EUR 1,080 total, delivery in four days. EUR 20 under budget. No real purchase was made."
+  }
+]
