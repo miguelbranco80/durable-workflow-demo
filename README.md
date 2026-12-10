@@ -1,30 +1,36 @@
-# Durable workflow demo
+# `durable-workflow-demo` — Can LLM-Authored Durable Code Compete with Workflow Engines?
 
-An LLM authors a workflow as JavaScript; **Pi Durable + djs execute it**, publish progress and a decision view, wait for approval, and recover after a process crash.
+> **AI authorship notice:** This repository — including the essay, compatibility wiring, tests, and documentation — was written and organized by AI coding agents under the direction of Miguel Branco, preserving local experiments run in November 2026 against pinned checkouts of [`earendil-works/pi`](https://github.com/earendil-works/pi/tree/eaa719f4c2bff51c5994f9c28c5395cddb4d0632) (`eaa719f4`) and [`earendil-works/djs`](https://github.com/earendil-works/djs/tree/0e58f62c80252fc3f4156ab7a3744746434ed860) (`0e58f62c`, plus `@earendil-works/djs@0.1.0` WASM). All procurement actions are local simulations — this is an experiment and architectural starting point, not a production workflow service.
 
-This preserves the November 2026 experiment and its context as a starting point for a real application. It is a demo, not a production workflow service. All procurement actions are local simulations.
+**Start here:** [ESSAY.md](ESSAY.md) — standalone technical essay exploring what long-lived workflows require, how LLM-authored durable code compares to traditional workflow engines (BPMN/Camunda/Temporal), how the Pi Durable + `djs` architecture works, and what a production service still needs.
 
-## The user request
+**Question:** Can an LLM author executable, durable orchestration on the fly for a long-lived business case — combining deterministic code, explicit judgment, durable human waits, and host-enforced rules — and survive a hard `SIGKILL`?
 
-> Please arrange 10 certified units for delivery within five days, spending no more than EUR 1,100. Show me your recommendation for approval before placing the order.
+## Folder map
 
-The model receives that request, a generic [workflow skill](skills/durable-workflow/SKILL.md), a short simulation wrapper, and Pi's code-mode/tool instructions. No workflow source or prescribed sequence is supplied.
+```text
+ESSAY.md              Standalone technical essay (blog-ready synthesis)
+01-architecture/      Execution model, replay vs. continuations, and proposed case-service spec
+02-experiments/       Runnable QuickJS/djs recovery tests, standalone djs dump, and live procurement evidence
+archive/              Verbatim November 2026 historical spike notes and extraction log
+patches/              Compatibility patch aligning djs adapter imports with published WASM
+scripts/              Pinned upstream setup (setup.mjs) and no-key smoke test runner (smoke.mjs)
+```
 
-The live model generated two code-mode stages, compared three offers, recommended Birch (€1,080, certified, four days), published progress and a comparison, then waited for approval. We killed the process with SIGKILL, reopened the same execution in a fresh process and approved through an OpenClaw widget. Exactly one simulated order invocation and effect were recorded.
+### 1. Architecture & spec — [`01-architecture/`](01-architecture/execution-model.md)
 
-**Read the [actual generated code and evidence](examples/live-ui-20261112-a/TRACE.md).** The completed [UI markup](examples/live-ui-20261112-a/view.html) is also preserved; it has no active approval buttons.
+- [Execution model and durability boundaries](01-architecture/execution-model.md) — Layers, code vs. judgment vs. host enforcement, **Pi journal replay vs. `djs` continuations**, structured UI relay, and explicit durability limits.
+- [Proposed product spec: headless durable case service](01-architecture/case-service-spec.md) — Proposed v1 domain model (`Case`, `Stage`, `Execution`, `Decision`, `Event`, `Effect`, `Preference`), 5-operation interface (`start`, `message`, `inspect`, `decide`, `cancel`), ownership/model-access options, and the pre-build qualification test.
 
-## Start here
+### 2. Experiments & evidence — [`02-experiments/`](02-experiments/README.md)
 
-- [Context, motivation and product direction](docs/CONTEXT.md)
-- [Architecture and durability boundaries](docs/ARCHITECTURE.md)
-- [Setup and running the experiments](docs/RUNNING.md)
-- [Integration options and unfinished work](docs/NEXT.md)
-- [Original live-test notes](docs/ORIGINAL-LIVE-TEST.md) — historical; current commands are in RUNNING.md
+- **[01 · Scripted recovery (`QuickJS` & `djs`)](02-experiments/01-scripted-recovery/README.md)** — **No API key.** Scripted parent + durable child conversation + approval signal + `SIGKILL` + fresh-process SQLite resume + durable timer. Verifies identical assertions on QuickJS and `djs` (`dumpEveryIdle: true` in process; Pi journal replay across restart).
+- **[02 · Standalone `djs` continuation](02-experiments/02-djs-continuation/README.md)** — **No API key.** Suspends an async JS script with captured local state (`["ONE", "TWO"]`) and a sleep deadline into a 187-byte plain-JS continuation file (`"djs-dump"; $djs.k(...)`) and resumes it in a new process with zero replay.
+- **[03 · Live procurement workflow](02-experiments/03-live-procurement/README.md)** — **Preserved Nov 12, 2026 evidence + runnable driver.** Given only a 29-word natural-language request and a generic [`SKILL.md`](02-experiments/03-live-procurement/skill/SKILL.md), `gpt-6.1-sol` (medium) authored two code-mode stages ([`stage-1.js`](02-experiments/03-live-procurement/evidence/live-ui-20261112-a/stage-1.js), [`stage-2.js`](02-experiments/03-live-procurement/evidence/live-ui-20261112-a/stage-2.js)), published progress and a supplier comparison ([`view.html`](02-experiments/03-live-procurement/evidence/live-ui-20261112-a/view.html)), parked on approval, survived `SIGKILL`, and placed exactly one simulated Birch order (EUR 1,080, EUR 20 headroom) after human approval via an OpenClaw widget relay.
 
-## Quick start
+## Quick start (no API key required)
 
-Requires Git, npm and Node **24.22.1+**. The first setup downloads pinned upstream source and installs dependencies; no Rust build is needed.
+Requires **Node 24.22.1+**, npm, Git, and a Unix-like environment supporting `SIGKILL`. No Rust build is needed.
 
 ```sh
 npm ci
@@ -32,29 +38,15 @@ npm run setup
 npm test
 ```
 
-The tests require **no model credential**. They use scripted responses to verify crash recovery with QuickJS and djs, plus a standalone cross-process djs continuation restore. They are distinct from the preserved live-model evidence.
+`npm test` strips `OPENAI_API_KEY` from child environments and verifies catalog preflight, QuickJS and `djs` scripted `SIGKILL`/resume recovery, and standalone `djs` continuation restore. For optional live inference (which incurs API cost), see [`02-experiments/03-live-procurement/README.md`](02-experiments/03-live-procurement/README.md).
 
-For a new live-model experiment, see [RUNNING.md](docs/RUNNING.md). Live inference costs money and requires compatible model access.
+## Key limits at a glance
 
-## Important limits
+- Combined Pi + `djs` cross-process recovery uses **Pi journal replay**, not persisted `djs` continuation dumps; cross-process continuation restore is proved separately in Experiment 02.
+- The live UI demo used an OpenClaw agent relay for widget clicks, not an autonomous authenticated callback server.
+- Demo UI and effect JSONL files sit outside Pi's SQLite transaction and are not a production transactional outbox.
+- No daemon, offline timer scheduler, multi-worker coordination, or safe live-stage code editing is implemented.
 
-- Combined Pi+djs cross-process recovery uses **Pi journal replay**, not persisted djs continuation dumps.
-- djs continuation-file recovery was demonstrated **separately**.
-- The original UI was rendered through OpenClaw with an agent relaying approvals. No automatic callback service is included.
-- File-backed effects/UI artifacts are demo fixtures, not a transactional outbox.
-- No daemon, production scheduler, multi-worker coordination or safe active-workflow editing is implemented.
-- One successful crash position does not establish exactly-once behavior under arbitrary failures.
+---
 
-## Repository map
-
-| File | Purpose |
-|---|---|
-| `live-proof.ts` | Live LLM, skill, business tools, progress, approval, simulated order |
-| `proof.ts` | Scripted parent/child agent and crash/resume assertions |
-| `djs-launcher.ts` | Pi code-mode adapter using djs continuation mode |
-| `dump-proof.mjs` | Separate djs dump-to-file / fresh-process restore proof |
-| `render-ui-demo.ts` | Structured events → OpenClaw widget markup and code export |
-| `scripts/setup.mjs` | Fetch pinned sources and reproduce compatibility wiring |
-| `examples/` | Curated historical generated code, UI events and effect evidence |
-
-Upstream [Pi](https://github.com/earendil-works/pi) and [djs](https://github.com/earendil-works/djs) retain their respective licenses. They are fetched at setup, not vendored. No new license for this repository's own code has been selected.
+Upstream [Pi](https://github.com/earendil-works/pi) and [djs](https://github.com/earendil-works/djs) retain their respective licenses; they are fetched at setup, not vendored. No license has been selected yet for this repository's own code.

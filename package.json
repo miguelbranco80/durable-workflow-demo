@@ -4,7 +4,7 @@
   "description": "LLM-generated durable workflows with Pi Durable, djs, progress and human approval",
   "scripts": {
     "setup": "node scripts/setup.mjs",
-    "preflight": "node --conditions=source live-proof.ts preflight",
+    "preflight": "node --conditions=source 02-experiments/03-live-procurement/live-proof.ts preflight",
     "test": "node scripts/smoke.mjs"
   },
   "keywords": [],

@@ -22,7 +22,7 @@ const commands = Object.fromEntries(["approved", "rejected"].map(status => [stat
   (status === "approved" ? "Approve" : "Reject") + " the LOCAL SIMULATED procurement proposal in " + dir +
   " (approval task " + approval.taskId + ", supplier " + approval.supplier + ", EUR " + approval.totalEUR +
   "). Resume this SAME Pi execution with decision " + status +
-  " using live-proof.ts resume djs and the existing directory. This is not a real purchase. Check and refresh the evidence and UI afterward."]));
+  " using 02-experiments/03-live-procurement/live-proof.ts resume djs and the existing directory. This is not a real purchase. Check and refresh the evidence and UI afterward."]));
 const html = `<style>
 #pi-demo{font-family:var(--font-body,system-ui);color:var(--text);line-height:1.5}
 #pi-demo .eyebrow{font:11px var(--font-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}

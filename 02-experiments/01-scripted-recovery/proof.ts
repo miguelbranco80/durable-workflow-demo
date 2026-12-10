@@ -5,11 +5,11 @@ import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/chord/context";
 import { createModels } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
 import { obj, str } from "@earendil-works/pi-schema";
-import { createRegistry, defineExtension, defineSignal, defineTool, Harness, LiveDoc, ToolResultEntry, configure } from "./pi/packages/durable/src/index.ts";
-import { openNodeSqliteStorage } from "./pi/packages/durable/src/storage/sqlite/node.ts";
-import { createCodemodeExtension } from "./pi/packages/durable/src/codemode/index.ts";
+import { createRegistry, defineExtension, defineSignal, defineTool, Harness, LiveDoc, ToolResultEntry, configure } from "../../pi/packages/durable/src/index.ts";
+import { openNodeSqliteStorage } from "../../pi/packages/durable/src/storage/sqlite/node.ts";
+import { createCodemodeExtension } from "../../pi/packages/durable/src/codemode/index.ts";
 import { CodemodeSandbox } from "@earendil-works/pi-codemode";
-import { djsSandbox } from "./djs-launcher.ts";
+import { djsSandbox } from "../djs-launcher.ts";
 
 const [mode, engine = "quickjs", dirArg = "./out/quickjs"] = process.argv.slice(2);
 const dir = resolve(dirArg);

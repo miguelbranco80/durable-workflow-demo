@@ -18,12 +18,12 @@ function run(args, expected = 0) {
   }
 }
 mkdirSync("out", { recursive: true });
-run(["--conditions=source", "live-proof.ts", "preflight"]);
+run(["--conditions=source", "02-experiments/03-live-procurement/live-proof.ts", "preflight"]);
 for (const engine of ["quickjs", "djs"]) {
   const dir = mkdtempSync(resolve("out/smoke-" + engine + "-"));
-  run(["--conditions=source", "proof.ts", "start", engine, dir], "SIGKILL");
-  run(["--conditions=source", "proof.ts", "resume", engine, dir]);
+  run(["--conditions=source", "02-experiments/01-scripted-recovery/proof.ts", "start", engine, dir], "SIGKILL");
+  run(["--conditions=source", "02-experiments/01-scripted-recovery/proof.ts", "resume", engine, dir]);
 }
-run(["dump-proof.mjs", "start"]);
-run(["dump-proof.mjs", "resume"]);
+run(["02-experiments/02-djs-continuation/dump-proof.mjs", "start"]);
+run(["02-experiments/02-djs-continuation/dump-proof.mjs", "resume"]);
 console.log("PASS: scripted crash recovery on both engines and standalone continuation restore.");
