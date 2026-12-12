@@ -2,7 +2,7 @@
 
 > **Status:** Proposal, written 2026-12-12. Nothing in this document is implemented, prototyped or decided. It expands option 2 under "Host ownership" in [case-service-spec.md](case-service-spec.md).
 >
-> **Provenance:** Source reading only, by AI coding agents under the direction of Miguel Branco, between 2026-11-16 and 2026-11-19. OpenClaw `main` was read at `89e05eb8ed1` and `5230147ebfe`; Pi at the pinned `eaa719f4`. No code was run against OpenClaw. Sections marked **Read** report what the source and docs say at those commits. Sections marked **Inference** are design reasoning that has not been tested.
+> **Provenance:** Source reading only, by AI coding agents under the direction of Miguel Branco, between 2026-11-16 and 2026-11-19. OpenClaw `main` was read at `89e05eb8ed1` and `5230147ebfe`; Pi at the pinned `eaa719f4`. No code was run against OpenClaw. Sections marked **Read** report what the source and docs say at those commits. Sections marked **Inference** are design reasoning that has not been tested. The full source report, with file and line citations, is preserved in [archive/OPENCLAW-SOURCE-REPORT.md](../archive/OPENCLAW-SOURCE-REPORT.md).
 
 ## Why this document exists
 
