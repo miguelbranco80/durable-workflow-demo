@@ -21,6 +21,7 @@ scripts/              Pinned upstream setup (setup.mjs) and no-key smoke test ru
 
 - [Execution model and durability boundaries](01-architecture/execution-model.md) — Layers, code vs. judgment vs. host enforcement, **Pi journal replay vs. `djs` continuations**, structured UI relay, and explicit durability limits.
 - [Proposed product spec: headless durable case service](01-architecture/case-service-spec.md) — Proposed v1 domain model (`Case`, `Stage`, `Execution`, `Decision`, `Event`, `Effect`, `Preference`), 5-operation interface (`start`, `message`, `inspect`, `decide`, `cancel`), ownership/model-access options, and the pre-build qualification test.
+- [Proposed integration: Pi Durable as an OpenClaw harness](01-architecture/openclaw-integration.md) — Source-reading findings on OpenClaw restart recovery, code mode and approvals, how Pi Durable treats a parked call, and an untested design sketch for running Pi Durable as an OpenClaw harness.
 
 ### 2. Experiments & evidence — [`02-experiments/`](02-experiments/README.md)
 

@@ -87,4 +87,4 @@ The repo's tests kill processes at one approval boundary. They do not exercise a
 
 ---
 
-[Essay](../ESSAY.md) · [Case service spec](case-service-spec.md) · [Experiments](../02-experiments/README.md) · [Home](../README.md)
+[Essay](../ESSAY.md) · [Case service spec](case-service-spec.md) · [OpenClaw integration](openclaw-integration.md) · [Experiments](../02-experiments/README.md) · [Home](../README.md)

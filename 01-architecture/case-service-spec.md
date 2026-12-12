@@ -77,8 +77,8 @@ Two architectural choices remain open beyond v1:
 
 ### Host ownership
 
-1. **Standalone headless service (preferred initially):** Owns Pi conversations and executions independently. OpenClaw (or any other client) manages it through a skill, CLI, or local API, projects progress/decision views, and optionally supplies inference.
-2. **Native OpenClaw harness plugin:** Makes Pi own the agent loop inside OpenClaw. Packaging as a plugin does not automatically supply session, cancellation, context, permission, or result-delivery semantics.
+1. **Standalone headless service (the option this spec describes):** Owns Pi conversations and executions independently. OpenClaw (or any other client) manages it through a skill, CLI, or local API, projects progress/decision views, and optionally supplies inference.
+2. **Native OpenClaw harness plugin:** Makes Pi own the agent loop inside OpenClaw. Packaging as a plugin does not automatically supply session, cancellation, context, permission, or result-delivery semantics. A later discussion (2026-11-19) leaned toward this option for its user experience; the findings and an untested design sketch are in [openclaw-integration.md](openclaw-integration.md). Neither option is decided.
 
 Either way, keep **one clear managerial owner** initially — do not let two agent harnesses independently revise the same workflow.
 
@@ -120,4 +120,4 @@ The service is only worth building if generated orchestration holds up on someth
 
 ---
 
-[Essay](../ESSAY.md) · [Execution model](execution-model.md) · [Experiments](../02-experiments/README.md) · [Home](../README.md)
+[Essay](../ESSAY.md) · [Execution model](execution-model.md) · [OpenClaw integration](openclaw-integration.md) · [Experiments](../02-experiments/README.md) · [Home](../README.md)
